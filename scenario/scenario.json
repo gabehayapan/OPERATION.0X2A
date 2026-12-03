@@ -1,0 +1,139 @@
+{
+	"start": "opening",
+
+	"nodes": {
+
+	"opening": {
+		"type": "story",
+		"text": "日時は、20XX年12月23日　午後11時59分。しとしとと小雨が降る中、カップラーメンを買って、近くのコンビニから帰る途中。もうすぐでクリスマスイーぶが始まろうとしている。俺に一緒に過ごす相手はいない。心の中の鬱憤を叫んでやろう。「リア充たちめ消えち」。ピコンっ。突然スマホに通知が。「土壇場で女神降臨か」と期待したのも束の間。ボスからのメールだった。",
+		"next": "mail_from_boss"
+	},
+
+	"mail_from_boss": {
+		"type": "animation",
+		"name": "mail_from_boss",
+		"next": "accept_mission"
+	},
+
+	"accept_mission": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "ふざけんな！やってられっかよ。帰って寝るわ！！",
+				"next": "die_at_home",
+				"effect": {
+				}
+			},
+			{
+				"label": "仕方ないか。どうせ相手もいないし。",
+				"next": "reply_mail",
+				"effect": {
+				}
+			},
+			{
+				"label": "よっしゃ、任務が来た！やってやるぞ！",
+				"next": "reply_mail",
+				"effect": {
+				}
+			}
+		]
+	},
+
+	"die_at_home": {
+		"type": "story",
+		"text": "やっと家に着いたあ。ガチャっ。扉は閉めたのに、なぜか開く音が。恐る恐る振り返る。",
+		"effect": "clear_window",
+		"next": "unconscious"
+	},
+
+	"unconscious": {
+		"type": "story",
+		"text": "突然目の前が真っ暗になった。\n意識を失った。"
+	},
+
+	"reply_mail": {
+		"type": "animation",
+		"name": "replay_mail",
+		"next": "42_description"
+	},
+
+	"42_description": {
+		"type": "story",
+		"text": "42。始まりがいつかは未だ明らかになっていない謎の教育・研究期間。軍事用AIの開発を水面下で遂行しているという情報があり、我が国の安全と平和を守るため、今宵潜入するのだ。\n1時42分までに、任務を遂行しなければならない。警備ロボットの自動循環、徹夜してるものたちによる宴が始まるからだ。相棒のMoulinette(バイク)と共に現場に向かう。飛ばして30分っていうところか。まずい、時間がない。急ごう。",
+		"next": "head_for_42"
+	},
+
+	"head_for_42": {
+		"type": "animation",
+		"name": "head_for_42",
+		"next": "arrive"
+	},
+
+	"arrive": {
+		"type": "story",
+		"text": "着いた。ここか。",
+		"next": "mission_start"
+	},
+
+	"mission_start": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "ちょっと周りを見てみるか。",
+				"next": "lets_start",
+				"effect": {
+				}
+			},
+			{
+				"label": "腹減ったな。腹ごしらえに牛丼でも食うか。",
+				"next": "gyudon",
+				"effect": {
+				}
+			},
+			{
+				"label": "聞き込みでもしてみるか。",
+				"next": "interview",
+				"effect": {
+				}
+			}
+		]
+	},
+
+	"lets_start": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "窓を割って入る。",
+				"next": "break_window",
+				"effect": {
+				}
+			},
+			{
+				"label": "偽造カードで入る。",
+				"next": "enter_fake_card",
+				"effect": {
+				}
+			},
+			{
+				"label": "フランスのキャンパスから来ました。中入れますか。",
+				"next": "pretend_student",
+				"effect": {
+				}
+			}
+		]
+	},
+
+	"gyudon": {
+		"type": "story",
+		"text": "入って右、一番奥が俺の特等席。って、来るのは今日が初めてか。早くエネルギーチャージして戻るぞ。",
+		"next": "lets_start"
+	},
+
+	"interview": {
+		"type": "story",
+		"text": "「お疲れ様です！」\n話しかける勇気はないな。",
+		"next": "lets_start"
+	}
+
+	}
+}
