@@ -6,12 +6,18 @@
 	"opening": {
 		"type": "story",
 		"text": "日時は、20XX年12月23日　午後11時59分。しとしとと小雨が降る中、カップラーメンを買って、近くのコンビニから帰る途中。もうすぐでクリスマスイーぶが始まろうとしている。俺に一緒に過ごす相手はいない。心の中の鬱憤を叫んでやろう。「リア充たちめ消えち」。ピコンっ。突然スマホに通知が。「土壇場で女神降臨か」と期待したのも束の間。ボスからのメールだった。",
+		"effect": {
+			"time": 1
+		},
 		"next": "mail_from_boss"
 	},
 
 	"mail_from_boss": {
 		"type": "animation",
 		"name": "mail_from_boss",
+		"effect": {
+			"time": 1
+		},
 		"next": "accept_mission"
 	},
 
@@ -22,18 +28,21 @@
 				"label": "ふざけんな！やってられっかよ。帰って寝るわ！！",
 				"next": "die_at_home",
 				"effect": {
+					"time": 15
 				}
 			},
 			{
 				"label": "仕方ないか。どうせ相手もいないし。",
 				"next": "reply_mail",
 				"effect": {
+					"time": 1
 				}
 			},
 			{
 				"label": "よっしゃ、任務が来た！やってやるぞ！",
 				"next": "reply_mail",
 				"effect": {
+					"time": 1
 				}
 			}
 		]
@@ -42,36 +51,53 @@
 	"die_at_home": {
 		"type": "story",
 		"text": "やっと家に着いたあ。ガチャっ。扉は閉めたのに、なぜか開く音が。恐る恐る振り返る。",
-		"effect": "clear_window",
+		"effect": {
+			"time": 1
+		},
 		"next": "unconscious"
 	},
 
 	"unconscious": {
 		"type": "story",
-		"text": "突然目の前が真っ暗になった。\n意識を失った。"
+		"text": "突然目の前が真っ暗になった。\n意識を失った。",
+		"effect": {
+			"time": 0
+		}
 	},
 
 	"reply_mail": {
 		"type": "animation",
-		"name": "replay_mail",
+		"name": "reply_mail",
+		"effect": {
+			"time": 1
+		},
 		"next": "42_description"
 	},
 
 	"42_description": {
 		"type": "story",
-		"text": "42。始まりがいつかは未だ明らかになっていない謎の教育・研究期間。軍事用AIの開発を水面下で遂行しているという情報があり、我が国の安全と平和を守るため、今宵潜入するのだ。\n1時42分までに、任務を遂行しなければならない。警備ロボットの自動循環、徹夜してるものたちによる宴が始まるからだ。相棒のMoulinette(バイク)と共に現場に向かう。飛ばして30分っていうところか。まずい、時間がない。急ごう。",
+		"text": "42。始まりがいつかは未だ明らかになっていない謎の教育・研究期間。軍事用AIの開発を水面下で遂行しているという情報があり、我が国の安全と平和を守るため、今宵潜入するのだ。\n1時42分までに、任務を遂行しなければならない。警備ロボットの自動循環、徹夜してるものたちによる宴が始まるからだ。相棒のNorme(バイク)と共に現場に向かう。飛ばして30分っていうところか。まずい、時間がない。急ごう。",
+		"effect": {
+			"time": 2
+		},
 		"next": "head_for_42"
 	},
 
 	"head_for_42": {
 		"type": "animation",
 		"name": "head_for_42",
+		"effect": {
+			"time": 30
+		},
 		"next": "arrive"
 	},
 
 	"arrive": {
 		"type": "story",
 		"text": "着いた。ここか。",
+		"effect": {
+			"time": 1
+		},
 		"next": "mission_start"
 	},
 
@@ -82,18 +108,21 @@
 				"label": "ちょっと周りを見てみるか。",
 				"next": "lets_start",
 				"effect": {
+					"time": 2
 				}
 			},
 			{
 				"label": "腹減ったな。腹ごしらえに牛丼でも食うか。",
 				"next": "gyudon",
 				"effect": {
+					"time": 2
 				}
 			},
 			{
 				"label": "聞き込みでもしてみるか。",
 				"next": "interview",
 				"effect": {
+					"time": 2
 				}
 			}
 		]
@@ -106,18 +135,21 @@
 				"label": "窓を割って入る。",
 				"next": "break_window",
 				"effect": {
+					"time": 1
 				}
 			},
 			{
 				"label": "偽造カードで入る。",
 				"next": "enter_fake_card",
 				"effect": {
+					"time": 1
 				}
 			},
 			{
 				"label": "フランスのキャンパスから来ました。中入れますか。",
 				"next": "pretend_student",
 				"effect": {
+					"time": 1
 				}
 			}
 		]
@@ -126,13 +158,731 @@
 	"gyudon": {
 		"type": "story",
 		"text": "入って右、一番奥が俺の特等席。って、来るのは今日が初めてか。早くエネルギーチャージして戻るぞ。",
+		"effect": {
+			"time": 15
+		},
 		"next": "lets_start"
 	},
 
 	"interview": {
 		"type": "story",
 		"text": "「お疲れ様です！」\n話しかける勇気はないな。",
+		"effect": {
+			"time": 2
+		},
 		"next": "lets_start"
+	},
+
+	"break_window": {
+		"type": "story",
+		"text": "スパイたるもの、時には大胆な突破も必要だ。足元に転がっていた手頃な石を拾い上げ、1階の窓に向かって渾身のフルスイング！\nガシャァァン！！\n……想像の10倍はデカい音が夜の街に響き渡った。",
+		"effect": {
+			"time": 1
+		},
+		"next": "window_alarm"
+	},
+
+	"window_alarm": {
+		"type": "animation",
+		"name": "window_alarm",
+		"effect": {
+			"time": 1
+		},
+		"next": "bad_end_window"
+	},
+
+	"bad_end_window": {
+		"type": "story",
+		"text": "鳴り響くサイレン。赤い警告灯が俺の顔を照らし出す。\n『侵入者を検知。警備ロボットを出動させます』\n慌てて逃げようとした瞬間、解けていた靴紐を踏んで見事に転倒した。目の前に迫る冷たい金属のボディ。俺の聖夜は、こうして幕を閉じた。\n【BAD END: 窓ガラス弁償コース】",
+		"effect": {
+			"time": 0
+		}
+	},
+
+	"enter_fake_card": {
+		"type": "story",
+		"text": "秘密組織DEEP THOUGHT特製、完璧な偽造学生証の出番だ。ドヤ顔でエントランスのカードリーダーにかざす。\nピッ……ブブーッ！！\n『ERROR: INVALID CARD』\nうわっ、嘘だろ！？冷や汗が滝のように噴き出す。手元をよく見ると……さっきカップラーメンを買ったコンビニのポイントカードだった。危ねぇ！慌てて逆のポケットから本命の偽造カードを取り出し、もう一度かざす。",
+		"effect": {
+			"time": 2
+		},
+		"next": "card_scan"
+	},
+
+	"card_scan": {
+		"type": "animation",
+		"name": "card_scan",
+		"effect": {
+			"time": 1
+		},
+		"next": "enter_fake_card_success"
+	},
+
+	"enter_fake_card_success": {
+		"type": "story",
+		"text": "ピロリンッ。\n『ACCESS GRANTED』\nよし、開いた！心臓に悪すぎる……！気を取り直して、俺は静かに42の建物内へ滑り込んだ。",
+		"effect": {
+			"time": 1
+		},
+		"next": "inside_42"
+	},
+
+	"pretend_student": {
+		"type": "story",
+		"text": "ちょうど自動ドアが開き、エナジードリンクを握りしめた目の下のクマがすごい学生が出てきた。今だ！俺はとびきりの笑顔で声をかける。\n「ボ、ボンジュール！フランスのキャンパスから来ました。中入れますか？」\n学生は虚ろな目で俺を3秒見つめた後、ボソリと呟いた。\n「……ああ、パリ校の交換生？寒いのにご苦労さま。閉まる前に入りなよ。あと、地下に行くなら1階の掲示板見ておいた方がいいよ」\nよしっ、通った！！意外と俺、演技派スパイかもしれない！礼を言いながら、俺は堂々と建物内へ潜入した。",
+		"effect": {
+			"time": 3
+		},
+		"next": "inside_42"
+	},
+
+	"inside_42": {
+		"type": "story",
+		"text": "なんとか内部への侵入に成功した。辺りは静まり返っているが、どこからかキーボードを叩く微かな音と、機械の低い駆動音が聞こえてくる。\nフロア案内図を確認する。地下1階から4階までか。目的のサーバールームは地下1階にあるはずだが……念のため他の階も探ってみるか、それとも真っすぐ地下へ向かうか。",
+		"effect": {
+			"time": 1
+		},
+		"next": "select_floor"
+	},
+
+	"select_floor": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "1階を調べる。",
+				"next": "floor_1f",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "2階を調べる。",
+				"next": "floor_2f",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "3階を調べる。",
+				"next": "floor_3f",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "4階を調べる。",
+				"next": "floor_4f",
+				"effect": {
+					"time": 2
+				}
+			},
+			{
+				"label": "地下1階を調べる。",
+				"next": "floor_b1f",
+				"effect": {
+					"time": 2
+				}
+			}
+		]
+	},
+
+	"floor_1f": {
+		"type": "story",
+		"text": "薄暗い1階の受付カウンターの脇に、掲示板がある。そっとライトを当てて確認すると、手書きの業務連絡メモが貼られていた。\n『【連絡】今月の地下1階ロック暗証番号：警備ロボットの自動巡回開始時刻（4桁）に設定済み。忘れるな！』\nなるほど……警備ロボットの巡回が始まるのは、確か今夜の「1時42分」だったな。重要な手がかりを掴んだぞ！他の階も見てみるか。",
+		"effect": {
+			"time": 2
+		},
+		"next": "select_floor"
+	},
+
+	"floor_2f": {
+		"type": "story",
+		"text": "2階は巨大なPCルームになっていた。何百台ものモニターが並ぶ光景は圧巻だ。忍び足で近づこうとした瞬間――ガタンッ！\n暗闇でキャスター付きの椅子に思い切りスネをぶつけた。「いっっったぁ……！」声にならない悲鳴を上げて蹲る。\nふと目の前の光っているモニターを見ると、誰かの作業メモが開きっぱなしになっていた。\n`// 管理PCパスワード前半: 俺たちの機関名「42」を16進数表記（0x〜）にしたもの`\n痛い思いをした甲斐があったな……！次の階へ行こう。",
+		"effect": {
+			"time": 3
+		},
+		"next": "select_floor"
+	},
+
+	"floor_3f": {
+		"type": "story",
+		"text": "3階のラウンジに足を踏み入れると、ソファーのあちこちで毛布にくるまった学生たちが爆睡していた。\n「うぅ……セグフォ……ノルミネット……」と恐ろしい寝言が聞こえて背筋が凍る。\n起こさないよう爪先立ちでテーブルを覗き込むと、付箋が貼られたノートが置いてあった。\n『管理PCパスワード構成：[前半]_[今夜の日付4桁（クリスマスイブ）]』\nクリスマスイブといえば12月24日か！つなぎはアンダースコア（_）だな。寝言がさらに大きくなってきたので、俺はそっと階段へ戻った。",
+		"effect": {
+			"time": 3
+		},
+		"next": "select_floor"
+	},
+
+	"floor_4f": {
+		"type": "story",
+		"text": "4階は人の気配がまったくない。立ち入り禁止と書かれた資料室の前を通ると、床に1枚の紙切れが落ちていた。\n拾い上げて読んでみる。\n『※システム管理者へ：管理PCのパスワード入力時、英字はすべて大文字（例: 0X2A）で統一すること。小文字だと弾かれるぞ！』\nおお、これは見落としたら危ない罠だったな！\nホクホクしながら振り返った拍子に、肘が自販機の取り出し口に当たり――ガコンッ！！と空き缶が転がり落ちる音が響き渡った。やばい、早くこの階を離れよう！",
+		"effect": {
+			"time": 3
+		},
+		"next": "select_floor"
+	},
+
+	"floor_b1f": {
+		"type": "story",
+		"text": "ひんやりとした空気が漂う階段を下り、ついに地下1階へ辿り着いた。\n長い廊下の突き当たりに、重厚な金属製の扉がそびえ立っている。横にはテンキーと顔認証用のカメラが設置されていた。\n「……これがサーバールームの扉だ。」\nどうやってこの扉を突破する？",
+		"effect": {
+			"time": 2
+		},
+		"next": "b1f_door_choice"
+	},
+
+	"b1f_door_choice": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "数字を入れてロックを解除する。",
+				"next": "b1f_keypad",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "顔認証でロックを解除する。",
+				"next": "b1f_face_scan",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "とりあえずノックしてみる。",
+				"next": "b1f_knock",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "一度上の階に戻って手がかりを探す。",
+				"next": "select_floor",
+				"effect": {
+					"time": 2
+				}
+			}
+		]
+	},
+
+	"b1f_face_scan": {
+		"type": "story",
+		"text": "もしかして俺の整った顔立ちなら、システムがバグって通してくれるかもしれない。俺はキリッとしたキメ顔でカメラを覗き込んだ。",
+		"effect": {
+			"time": 1
+		},
+		"next": "face_scan_error"
+	},
+
+	"face_scan_error": {
+		"type": "animation",
+		"name": "face_scan_error",
+		"effect": {
+			"time": 1
+		},
+		"next": "b1f_face_scan_fail"
+	},
+
+	"b1f_face_scan_fail": {
+		"type": "story",
+		"text": "『ERROR: UNKNOWN FACE. 不審者を検知しました』\nうわああっ！カメラが真っ赤に点滅した！慌てて手でレンズを覆い隠し、息を潜める。数秒後、なんとか警告ランプが消えた。\n……不審者呼ばわりされただけだったな。別の方法を試そう。",
+		"effect": {
+			"time": 2
+		},
+		"next": "b1f_door_choice"
+	},
+
+	"b1f_knock": {
+		"type": "story",
+		"text": "コンコンッ。「すいませーん、お届け物でーす……」\n…………。\n当然ながら誰も出てこない。ただ俺の拳が痛かっただけだ。何やってんだ俺は。真面目にロックを解除しよう。",
+		"effect": {
+			"time": 1
+		},
+		"next": "b1f_door_choice"
+	},
+
+	"b1f_keypad": {
+		"type": "story",
+		"text": "テンキーが淡い緑色に光っている。4桁の暗証番号を入力する必要があるようだ。\nどの数字を入力する？",
+		"effect": {
+			"time": 1
+		},
+		"next": "b1f_keypad_choice"
+	},
+
+	"b1f_keypad_choice": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "1225（クリスマスだからこれでしょ）",
+				"next": "b1f_keypad_wrong",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "0142（警備巡回が始まる1時42分だ）",
+				"next": "b1f_door_unlock",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "4242（42を2回並べてみよう）",
+				"next": "b1f_keypad_wrong",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "入力をやめて扉の前に戻る。",
+				"next": "b1f_door_choice",
+				"effect": {
+					"time": 1
+				}
+			}
+		]
+	},
+
+	"b1f_keypad_wrong": {
+		"type": "animation",
+		"name": "b1f_keypad_wrong",
+		"effect": {
+			"time": 1
+		},
+		"next": "b1f_keypad_retry"
+	},
+
+	"b1f_keypad_retry": {
+		"type": "story",
+		"text": "ブブーッ！『INVALID PASSCODE』\n違ったか！何度も間違えると警報が鳴りそうだ。これまでの話や、上の階の手がかりを思い出して慎重に選ぼう。",
+		"effect": {
+			"time": 1
+		},
+		"next": "b1f_keypad_choice"
+	},
+
+	"b1f_door_unlock": {
+		"type": "animation",
+		"name": "b1f_door_unlock",
+		"effect": {
+			"time": 1
+		},
+		"next": "boss_comm_intro"
+	},
+
+	"boss_comm_intro": {
+		"type": "story",
+		"text": "ピピッ……ガチャンッ！\n『LOCK RELEASED』\nよしっ、開いた！！俺がガッツポーズを決めたその瞬間、耳元の通信機が突然激しく鳴り響いた。",
+		"effect": {
+			"time": 1
+		},
+		"next": "boss_comm"
+	},
+
+	"boss_comm": {
+		"type": "animation",
+		"name": "boss_comm",
+		"effect": {
+			"time": 1
+		},
+		"next": "boss_comm_message"
+	},
+
+	"boss_comm_message": {
+		"type": "story",
+		"text": "『おい、何をしている。もうあまり時間がないぞ。急げ。……いいか、絶対に証拠は残すなよ。』\n「うわっ、いきなり大音量で通信してこないでくださいよボス！心臓止まるかと思った……」\n『くだらないことを言っている暇があったら進め。以上だ。』\nブツッ、と通信が切れた。相変わらず人使いが荒いぜ……。気を引き締めて、いざサーバールームの中へ！",
+		"effect": {
+			"time": 1
+		},
+		"next": "enter_server_room"
+	},
+
+	"enter_server_room": {
+		"type": "story",
+		"text": "重い扉を押し開けると、強烈な冷気と轟音のような冷却ファンの音が押し寄せてきた。\n薄暗い室内にずらりと並ぶ、無数の黒いサーバーラック。赤や緑のLEDランプが星空のように明滅している。\n「……わあ。」\n思わずスパイとしての緊張感を忘れて見惚れてしまった。おっと、いけない。早く目的の管理用PCを探さないと。",
+		"effect": {
+			"time": 2
+		},
+		"next": "server_room_choice"
+	},
+
+	"server_room_choice": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "入口の横で怪しく光っているボタンを押してみる。",
+				"next": "press_button",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "慎重にサーバーラックの奥へ進む。",
+				"next": "trip_over_cable",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "深呼吸して室内の様子を観察する。",
+				"next": "observe_server_room",
+				"effect": {
+					"time": 1
+				}
+			}
+		]
+	},
+
+	"press_button": {
+		"type": "story",
+		"text": "壁に設置された、やけに艶やかな赤いボタン。『押すなよ、絶対押すなよ』と脳内の理性が叫んでいるが……気づいた時には俺の人差し指が勢いよく押し込んでいた。\nポチッ。",
+		"effect": {
+			"time": 1
+		},
+		"next": "server_warning"
+	},
+
+	"server_warning": {
+		"type": "animation",
+		"name": "server_warning",
+		"effect": {
+			"time": 1
+		},
+		"next": "press_button_after"
+	},
+
+	"press_button_after": {
+		"type": "story",
+		"text": "ウィィィィン！！\n室内の照明が一瞬真っ暗になり、冷却ファンが爆音で回転を始めた！\n「うわあああああっ！！やっちまったぁぁぁ！！」\nパニックになってもう一度ボタンを押すと、照明がパッと点いて元の静けさに戻った。よく見たら『省エネ換気モード切替』と書いてある。\n……もう余計なものには触らないでおこう。寿命が3年は縮んだぞ。",
+		"effect": {
+			"time": 2
+		},
+		"next": "server_room_choice"
+	},
+
+	"observe_server_room": {
+		"type": "story",
+		"text": "目を凝らして見渡すと、床には大量のLANケーブルが這い回っている。そしてサーバーラックのいちばん奥に、淡い光を放つデスクとモニターが見えるぞ。\nあそこが管理用PCに違いない！",
+		"effect": {
+			"time": 1
+		},
+		"next": "server_room_choice"
+	},
+
+	"trip_over_cable": {
+		"type": "story",
+		"text": "よし、ここからはプロのスパイらしく、音もなく華麗に奥へ――\nズザァァァッ！！\n見事に床のLANケーブルに足を引っ掛け、盛大に転んだ。顔面から滑り込み、危うくサーバーの主電源プラグを引き抜くところを寸前でキャッチする。\n「あぶねぇぇぇ……！！証拠を残すどころか42ごと停電させるとこだった……」\n四つん這いのままふと顔を上げると、すぐ目の前にデスクと1台の端末があった。",
+		"effect": {
+			"time": 2
+		},
+		"next": "find_admin_pc"
+	},
+
+	"find_admin_pc": {
+		"type": "story",
+		"text": "これだ……管理用PCを発見した！\n画面には不気味な黒いコンソールが表示され、`ENTER ADMIN PASSWORD:` の文字が点滅している。\n隣にはスチール製の引き出しがついた机もある。さて、どうする？",
+		"effect": {
+			"time": 1
+		},
+		"next": "admin_pc_menu"
+	},
+
+	"admin_pc_menu": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "パスワードを入力する。",
+				"next": "enter_password",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "机の引き出しを見てみる。",
+				"next": "check_drawer",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "これまでの手がかりを頭の中で整理する。",
+				"next": "review_hints",
+				"effect": {
+					"time": 1
+				}
+			}
+		]
+	},
+
+	"check_drawer": {
+		"type": "story",
+		"text": "こういう時、スパイ映画なら机の引き出しにパスワードのメモが隠されているのが定番だ！俺は期待に胸を膨らませてそっと引き出しを開けた。\n……何もない。\n本当に、見事なまでに何もない。強いて言えば埃が少し溜まっているだけだ。世の中そんなに甘くないか。",
+		"effect": {
+			"time": 2
+		},
+		"next": "admin_pc_menu"
+	},
+
+	"review_hints": {
+		"type": "story",
+		"text": "よし、落ち着いてこれまでの情報を思い出そう。\n今回の作戦名は『OPERATION:0X2A』。42を16進数で表すと「0x2a」で、英字はすべて大文字にするルールだったはずだ。\nそして日付はもうすぐ始まるクリスマスイブ、12月24日（1224）。つなぎの記号はアンダースコア（_）だったな。\n……これならいけるぞ！",
+		"effect": {
+			"time": 2
+		},
+		"next": "admin_pc_menu"
+	},
+
+	"enter_password": {
+		"type": "story",
+		"text": "キーボードに手を置く。指先が少し震えているが、ここで決めるしかない。\nどのパスワードを打ち込む？",
+		"effect": {
+			"time": 1
+		},
+		"next": "password_choice"
+	},
+
+	"password_choice": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "0x2a_1225",
+				"next": "password_wrong",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "0X2A_1224",
+				"next": "login_success",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "4242_1224",
+				"next": "password_wrong",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "面倒だ！総当たりハッキングツールを強行実行する！",
+				"next": "brute_force_attack",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "入力をやめてPCの前に戻る。",
+				"next": "admin_pc_menu",
+				"effect": {
+					"time": 1
+				}
+			}
+		]
+	},
+
+	"password_wrong": {
+		"type": "animation",
+		"name": "password_wrong",
+		"effect": {
+			"time": 1
+		},
+		"next": "password_retry"
+	},
+
+	"password_retry": {
+		"type": "story",
+		"text": "『ACCESS DENIED — INVALID PASSWORD』\n画面が真っ赤にフラッシュした！やばい、警告カウントが進んでいる！\n大文字・小文字や日付に間違いがないか、もう一度よく考え直そう。",
+		"effect": {
+			"time": 1
+		},
+		"next": "admin_pc_menu"
+	},
+
+	"brute_force_attack": {
+		"type": "animation",
+		"name": "brute_force_attack",
+		"effect": {
+			"time": 3
+		},
+		"next": "bad_end_trace"
+	},
+
+	"bad_end_trace": {
+		"type": "story",
+		"text": "「えいっ、力技で突破してやる！」\n自作の総当たりスクリプトを走らせた瞬間、画面が真っ赤なエラーログで埋め尽くされた。\n『BRUTE FORCE DETECTED. LOCKING ROOM...』\nガシャンッ！！背後でサーバールームの扉が完全施錠される音が響いた。通信機からボスの深いため息が聞こえる。俺は冷え切ったサーバールームで朝を迎える羽目になった。\n【BAD END: 総当たりは厳禁】",
+		"effect": {
+			"time": 0
+		}
+	},
+
+	"login_success": {
+		"type": "animation",
+		"name": "login_success",
+		"effect": {
+			"time": 1
+		},
+		"next": "start_data_transfer"
+	},
+
+	"start_data_transfer": {
+		"type": "story",
+		"text": "『ACCESS GRANTED — WELCOME, ROOT』\nやったあああ！！ログイン成功だ！\nディレクトリを漁ると、最深部に『PROJECT_0X2A_AI_CORE.enc』という極秘ファイルを発見した。\n急いでUSBメモリをポートに差し込もうとする……が、入らない！ひっくり返しても入らない！もう一度ひっくり返したらスポッと入った！なんでUSBって毎回3回目でしか刺さらないんだよ！\n気を取り直して、データ転送コマンドを叩き込む！",
+		"effect": {
+			"time": 2
+		},
+		"next": "data_transfer_loading"
+	},
+
+	"data_transfer_loading": {
+		"type": "animation",
+		"name": "data_transfer_loading",
+		"effect": {
+			"time": 14
+		},
+		"next": "transfer_complete"
+	},
+
+	"transfer_complete": {
+		"type": "story",
+		"text": "プログレスバーが99%でピタリと止まった瞬間――廊下の向こうから、警備ロボットの規則正しい駆動音が聞こえてきた。もうすぐ1時42分だ！！\n「頼む、終わってくれ……！」\n数秒が永遠のように感じられた直後、画面に『TRANSFER COMPLETE (100%)』の文字が輝いた！\nよし、データは手に入れた！……待てよ、さっきボスが言っていた言葉を思い出す。「絶対証拠は残すなよ」……！",
+		"effect": {
+			"time": 1
+		},
+		"next": "after_transfer_choice"
+	},
+
+	"after_transfer_choice": {
+		"type": "choice",
+		"choices": [
+			{
+				"label": "アクセスログを完全消去してからUSBを抜く。",
+				"next": "erase_logs",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "時間が惜しい！USBだけ引っこ抜いてすぐ逃げる！",
+				"next": "escape_without_erasing",
+				"effect": {
+					"time": 1
+				}
+			},
+			{
+				"label": "せっかくなので42のシステムをいじって遊ぶ。",
+				"next": "full_sgoinfre",
+				"effect": {
+					"time": 2
+				}
+			}
+		]
+	},
+
+	"escape_without_erasing": {
+		"type": "story",
+		"text": "ログなんて消してる暇はない！俺はUSBを引っこ抜き、全力で建物を飛び出した。バイクで無事にアジトへ帰還し、データ送信も完了！完璧だ！\n……と、思いきや。スマホにボスから不穏な通知が届いた。\n『アクセスログにお前の端末IDが丸残りだ。42の追跡班がすでにそっちへ向かっている。……残念だったな。』\nガチャッ。玄関のドアが勝手に開く音がした。",
+		"effect": {
+			"time": 30
+		},
+		"next": "bad_end_evidence"
+	},
+
+	"bad_end_evidence": {
+		"type": "story",
+		"text": "背後に迫る無数の気配。ボスの忠告を無視したツケは大きすぎた……。\n【BAD END: 証拠隠滅は基本です】",
+		"effect": {
+			"time": 0
+		}
+	},
+
+	"full_sgoinfre": {
+		"type": "animation",
+		"name": "full_sgoinfre",
+		"effect": {
+			"time": 5
+		},
+		"next": "bad_end_greedy"
+	},
+
+	"bad_end_greedy": {
+		"type": "story",
+		"text": "『WARNING: MOULINETTE CORE TAMPERING DETECTED』\n「やべっ、遊び心で触ったら一番ヤバい警報鳴らしちまった！！」\n直後、サーバールームの扉が勢いよく開き、警備ロボットと徹夜明けでキレた学生たちに包囲された。聖夜に余計なことをするもんじゃない……。\n【BAD END: 魔が差したスパイ】",
+		"effect": {
+			"time": 0
+		}
+	},
+
+	"erase_logs": {
+		"type": "animation",
+		"name": "erase_logs",
+		"effect": {
+			"time": 2
+		},
+		"next": "escape_start"
+	},
+
+	"escape_start": {
+		"type": "story",
+		"text": "`rm -rf /var/log/auth.log && history -c` ……よし、アクセスログの完全抹消完了！\nUSBメモリを素早く引き抜き、ポケットにねじ込む。時計を見ると、時刻はちょうど01:41:50。\n廊下のすぐそこまで警備ロボットのライトが迫っている。脱出するぞ！！",
+		"effect": {
+			"time": 1
+		},
+		"next": "escape_sequence"
+	},
+
+	"escape_sequence": {
+		"type": "animation",
+		"name": "escape_sequence",
+		"effect": {
+			"time": 2
+		},
+		"next": "escape_complete"
+	},
+
+	"escape_complete": {
+		"type": "story",
+		"text": "サーバールームを飛び出し、警備ロボットの死角を縫うように階段を駆け上がる！途中、1階のエントランスでまた靴紐が引っかかりそうになったが、気合のスライディングで自動ドアを突破した！\n相棒のMoulinette(バイク)に飛び乗り、アクセル全開で42を後にする。バックミラーに遠ざかる建物の明かり。冷たい聖夜の風が、火照った顔に心地いい。\n安全な路地裏でバイクを停め、奪ったデータを組織のサーバーへ送信した直後、スマホが震えた。",
+		"effect": {
+			"time": 10
+		},
+		"next": "boss_clear_mail"
+	},
+
+	"boss_clear_mail": {
+		"type": "animation",
+		"name": "boss_clear_mail",
+		"effect": {
+			"time": 1
+		},
+		"next": "ending_success"
+	},
+
+	"ending_success": {
+		"type": "story",
+		"text": "ボスからのメールだ。\n『データは無事受領した。証拠も一切残っていない。途中で少々騒がしかったようだが……まあいい。よくやった。次回も任せたぞ。』\nふっ、当然だぜボス。俺を誰だと思って――いや、正直かなりギリギリだったけどな！",
+		"effect": {
+			"time": 1
+		},
+		"next": "mission_complete"
+	},
+
+	"mission_complete": {
+		"type": "animation",
+		"name": "mission_complete",
+		"effect": {
+			"time": 0
+		},
+		"next": "epilogue"
+	},
+
+	"epilogue": {
+		"type": "story",
+		"text": "空を見上げると、さっきまで降っていた小雨が白い雪に変わっていた。\n「メリークリスマス、俺。」\nバイクの荷台でちょっと潰れたコンビニのカップラーメンを思い出しながら、俺は家路についた。今夜のカップラーメンは、きっと人生で一番うまい味がするはずだ。\n【TRUE END: OPERATION 0X2A COMPLETE】",
+		"effect": {
+			"time": 5
+		}
 	}
 
 	}
