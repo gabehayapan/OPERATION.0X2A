@@ -105,7 +105,7 @@ def show_phone(header: str, message_lines: list[str]) -> None:
     for line in message_lines:
         current.append(line)
         frames.append(_build_phone_frame(current.copy()))
-    play_frames(frames, delay=0.45)
+    play_frames(frames, delay=0.65)
 
 
 def flash_alarm(message: str, times: int = 5, delay: float = 0.22) -> None:
@@ -162,6 +162,18 @@ def reply_mail() -> None:
     )
 
 
+def home_ambush() -> None:
+    hide_cursor()
+    try:
+        sys.stdout.write(f"  {RED}{BOLD}――ッ！！{RESET}\n")
+        sys.stdout.flush()
+        time.sleep(0.25)
+        clear_window()
+        time.sleep(1.6)
+    finally:
+        show_cursor()
+
+
 def head_for_42() -> None:
     sky_top = "      .___.               |  |           ._____.            |  |    "
     sky_mid = "  .___|:::|___.       .___|__|___.       |:::::|        .___|__|___."
@@ -186,6 +198,36 @@ def head_for_42() -> None:
             f"    (_)'==(_) {road}",
         ])
     play_frames(frames, delay=0.08)
+
+
+def arrive_at_42() -> None:
+    building = [
+        f"                            {GRAY}._________________.{RESET}",
+        f"                            {GRAY}|{RESET}     {CYAN}{BOLD}[ 4 2 ]{RESET}     {GRAY}|{RESET}",
+        f"                            {GRAY}|  :::  :::  :::  |{RESET}",
+        f"                            {GRAY}|  :::  ___  :::  |{RESET}",
+        f"  {GRAY}__________________________|______|   |______|____{RESET}",
+    ]
+
+    frames: list[list[str]] = []
+    positions = [0, 3, 6, 8, 10, 11, 12, 12, 12, 12]
+    for x in positions:
+        pad = " " * x
+        frames.append([
+            *building,
+            f"  {pad}   ,_o",
+            f"  {pad} .-/c-/,  ",
+            f"  {pad}(_)'==(_)",
+        ])
+
+    parked_pad = " " * 12
+    frames.append([
+        *building,
+        f"  {parked_pad}            o",
+        f"  {parked_pad} .-,_      /|\\",
+        f"  {parked_pad}(_)'==(_)  / \\",
+    ])
+    play_frames(frames, delay=0.09)
 
 
 def window_alarm() -> None:
@@ -285,9 +327,18 @@ def b1f_door_unlock() -> None:
 
 
 def boss_comm() -> None:
-    sys.stdout.write(f"  {CYAN}[ BOSS ]{RESET} ")
-    sys.stdout.flush()
-    type_text("何をしている。早くしろ！証拠は絶対に残すなよ！", delay=0.06)
+    dialogue = [
+        (f"{CYAN}{BOLD}[BOSS]{RESET}", "おい、何をしている。もうあまり時間がないぞ。急げ。……いいか、絶対に証拠は残すなよ。"),
+        (f"{GREEN}{BOLD}[ 俺 ]{RESET}", "うわっ、いきなり大音量で通信してこないでくださいよボス！心臓止まるかと思った……"),
+        (f"{CYAN}{BOLD}[BOSS]{RESET}", "くだらないことを言っている暇があったら進め。以上だ。"),
+    ]
+    print(f"  {GRAY}--- [ TRANSCEIVER : CONNECTED ] ---{RESET}")
+    for speaker, line in dialogue:
+        sys.stdout.write(f"  {speaker} ")
+        sys.stdout.flush()
+        type_text(line, delay=0.045)
+        time.sleep(0.65)
+    print(f"  {GRAY}--- [ TRANSCEIVER : DISCONNECTED ] ---{RESET}")
 
 
 def server_warning() -> None:
@@ -412,7 +463,9 @@ if __name__ == "__main__":
     all_animations = [
         mail_from_boss,
         reply_mail,
+        home_ambush,
         head_for_42,
+        arrive_at_42,
         window_alarm,
         card_scan,
         face_scan_error,
