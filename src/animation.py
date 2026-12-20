@@ -403,7 +403,7 @@ def data_transfer_loading() -> None:
             bar_99 = "#" * (bar_width - 1) + "-"
             sys.stdout.write(f"\r\033[K  Transferring: [{bar_99}]  99%")
             sys.stdout.flush()
-            wait_with_skip(0.8)
+            wait_with_skip(2)
 
         bar_100 = "#" * bar_width
         sys.stdout.write(
