@@ -1,8 +1,9 @@
 import os
 import random
 import sys
-import time
 import unicodedata
+
+from input_control import is_skipping_to_choice, wait_with_skip
 
 # ==========================================
 # COLORS & STYLES
@@ -40,10 +41,14 @@ def type_text(text: str, delay: float = 0.05, color: str = "", end: str = "\n") 
     """1文字ずつ順番に表示する"""
     if color:
         sys.stdout.write(color)
-    for ch in text:
+    for i, ch in enumerate(text):
+        if is_skipping_to_choice():
+            sys.stdout.write(text[i:])
+            sys.stdout.flush()
+            break
         sys.stdout.write(ch)
         sys.stdout.flush()
-        time.sleep(delay)
+        wait_with_skip(delay)
     if color:
         sys.stdout.write(RESET)
     sys.stdout.write(end)
@@ -60,10 +65,15 @@ def play_frames(frames: list[list[str]], delay: float = 0.2) -> None:
         for i, frame in enumerate(frames):
             if i > 0:
                 sys.stdout.write(f"\033[{height}A")
+            if is_skipping_to_choice():
+                for line in frames[-1]:
+                    sys.stdout.write(f"\r\033[K{line}\n")
+                sys.stdout.flush()
+                break
             for line in frame:
                 sys.stdout.write(f"\r\033[K{line}\n")
             sys.stdout.flush()
-            time.sleep(delay)
+            wait_with_skip(delay)
     finally:
         show_cursor()
 
@@ -167,9 +177,9 @@ def home_ambush() -> None:
     try:
         sys.stdout.write(f"  {RED}{BOLD}――ッ！！{RESET}\n")
         sys.stdout.flush()
-        time.sleep(0.25)
+        wait_with_skip(0.25)
         clear_window()
-        time.sleep(1.6)
+        wait_with_skip(1.6)
     finally:
         show_cursor()
 
@@ -337,7 +347,7 @@ def boss_comm() -> None:
         sys.stdout.write(f"  {speaker} ")
         sys.stdout.flush()
         type_text(line, delay=0.045)
-        time.sleep(0.65)
+        wait_with_skip(0.65)
     print(f"  {GRAY}--- [ TRANSCEIVER : DISCONNECTED ] ---{RESET}")
 
 
@@ -379,17 +389,21 @@ def data_transfer_loading() -> None:
     bar_width = 20
     hide_cursor()
     try:
-        for pct in range(0, 100, 5):
-            filled = bar_width * pct // 100
-            bar = "#" * filled + "-" * (bar_width - filled)
-            sys.stdout.write(f"\r\033[K  Transferring: [{bar}] {pct:3d}%")
-            sys.stdout.flush()
-            time.sleep(0.06)
+        if not is_skipping_to_choice():
+            for pct in range(0, 100, 5):
+                if is_skipping_to_choice():
+                    break
+                filled = bar_width * pct // 100
+                bar = "#" * filled + "-" * (bar_width - filled)
+                sys.stdout.write(f"\r\033[K  Transferring: [{bar}] {pct:3d}%")
+                sys.stdout.flush()
+                wait_with_skip(0.06)
 
-        bar_99 = "#" * (bar_width - 1) + "-"
-        sys.stdout.write(f"\r\033[K  Transferring: [{bar_99}]  99%")
-        sys.stdout.flush()
-        time.sleep(0.8)
+        if not is_skipping_to_choice():
+            bar_99 = "#" * (bar_width - 1) + "-"
+            sys.stdout.write(f"\r\033[K  Transferring: [{bar_99}]  99%")
+            sys.stdout.flush()
+            wait_with_skip(0.8)
 
         bar_100 = "#" * bar_width
         sys.stdout.write(
@@ -420,7 +434,7 @@ def erase_logs() -> None:
     for log in logs:
         sys.stdout.write(f"  Removing {log} ... ")
         sys.stdout.flush()
-        time.sleep(0.25)
+        wait_with_skip(0.25)
         print(f"{GREEN}OK{RESET}")
     print(f"  {GREEN}{BOLD}[ ALL LOGS ERASED ]{RESET}")
 
@@ -443,8 +457,9 @@ def boss_clear_mail() -> None:
     show_phone(
         "From: BOSS",
         [
-            "データは無事受領した。",
-            "よくやった。",
+            "データ受領、AIの置換も確認した。",
+            "証拠も残っていない。よくやった。",
+            "次回も任せたぞ。",
         ],
     )
 
